@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Medic - Premium Medical Equipment Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== BASE ===== */
+        :root {
+            --primary: #0056D2;
+            --primary-dark: #003B95;
+            --primary-light: #4D86E8;
+            --secondary: #00A8E8;
+            --accent: #FF6B35;
+            --success: #28C76F;
+            --warning: #FF9F43;
+            --danger: #EA5455;
+            --dark: #1A1A2E;
+            --light: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--gray-700);
+            background: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: var(--radius-md);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 86, 210, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 86, 210, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #FF8B5C);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* ===== HEADER ===== */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+        }
+
+        .top-bar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .top-bar-links a {
+            color: var(--gray-300);
+            transition: var(--transition-fast);
+        }
+
+        .top-bar-links a:hover {
+            color: white;
+        }
+
+        /* Main Header */
+        .main-header {
+            background: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .header-content {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: var(--gray-400);
+            letter-spacing: 1px;
+        }
+
+        /* Search */
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            height: 56px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+            transition: var(--transition-normal);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0 24px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-category {
+            padding: 0 20px;
+            border: none;
+            border-left: 1px solid var(--gray-200);
+            border-right: 1px solid var(--gray-200);
+            background: white;
+            color: var(--gray-600);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 0 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .search-btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .action-icon {
+            position: relative;
+        }
+
+        .action-icon a {
+            width: 50px;
+            height: 50px;
+            background: var(--gray-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            font-size: 20px;
+            transition: var(--transition-normal);
+        }
+
+        .action-icon a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 22px;
+            height: 22px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .quote-btn {
+            background: linear-gradient(135deg, var(--accent), #FF8B5C);
+            color: white;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            transition: var(--transition-normal);
+        }
+
+        .quote-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: linear-gradient(135deg, var(--dark), #2A2A4E);
+            padding: 0;
+            position: relative;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: translateX(-100%);
+            transition: var(--transition-normal);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            transform: translateX(0);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hot {
+            background: var(--accent);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 250px;
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xl);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all var(--transition-normal);
+            z-index: 100;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-100);
+            transition: var(--transition-fast);
+        }
+
+        .dropdown-link:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        .dropdown-link i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 120px 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 86, 210, 0.1) 0%,
+                rgba(0, 168, 232, 0.1) 100%),
+                url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #FF8B5C);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--gray-600);
+            margin-bottom: 40px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+            padding: 30px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CATEGORIES ===== */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .category-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 86, 210, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .category-card:hover .category-overlay {
+            opacity: 1;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .category-content {
+            padding: 25px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .category-count {
+            color: var(--gray-500);
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products-section {
+            background: var(--gray-100);
+            position: relative;
+        }
+
+        .products-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+        }
+
+        .product-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            color: var(--gray-600);
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 2px solid var(--gray-200);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 86, 210, 0.2);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-badge.new {
+            background: var(--secondary);
+        }
+
+        .product-badge.hot {
+            background: var(--danger);
+        }
+
+        .product-image {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all var(--transition-normal);
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            font-size: 16px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-fast);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            height: 50px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .product-rating i {
+            color: #FFC107;
+            font-size: 14px;
+        }
+
+        .rating-count {
+            color: var(--gray-500);
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .current-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .original-price {
+            font-size: 16px;
+            color: var(--gray-400);
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: var(--success);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-normal);
+        }
+
+        .product-btn:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            transform: translateY(-2px);
+        }
+
+        /* ===== TRUST BADGES ===== */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            padding: 60px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            margin-top: 60px;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-normal);
+        }
+
+        .trust-item:hover {
+            background: var(--gray-100);
+            transform: translateY(-5px);
+        }
+
+        .trust-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+        }
+
+        .trust-item h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .trust-item p {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+
+        /* ===== BANNER ===== */
+        .banner {
+            background: linear-gradient(135deg, var(--dark), #2A2A4E);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M1200 120L0 16.48 0 0 1200 0 1200 120z" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 100% 100%;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .banner-title {
+            font-size: 42px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .banner-text {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+
+        /* ===== BEST SELLERS ===== */
+        .best-sellers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            padding: 80px 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-title {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-text {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            outline: none;
+        }
+
+        .newsletter-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0 40px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .newsletter-btn:hover {
+            background: #FF8B5C;
+            transform: translateX(5px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 100px 0 30px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .footer-logo-text h4 {
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--secondary), white);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-logo-text p {
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        .footer-about {
+            color: var(--gray-300);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition-normal);
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray-300);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-links i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .contact-info-footer {
+            list-style: none;
+        }
+
+        .contact-info-footer li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--gray-300);
+        }
+
+        .contact-info-footer i {
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        .payment-methods {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .payment-methods i {
+            font-size: 30px;
+            color: var(--gray-400);
+        }
+
+        .cod-badge {
+            background: var(--success);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 14px;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all var(--transition-normal);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .products-grid,
+            .categories-grid,
+            .best-sellers-grid,
+            .trust-grid,
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .search-container {
+                order: 3;
+            }
+            
+            .hero-title {
+                font-size: 42px;
+            }
+            
+            .products-grid,
+            .categories-grid,
+            .best-sellers-grid,
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .trust-grid {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+            
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid,
+            .categories-grid,
+            .best-sellers-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .product-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 200px;
+            }
+        }
+
+        /* ===== UTILITIES ===== */
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .text-accent { color: var(--accent); }
+        .mb-10 { margin-bottom: 10px; }
+        .mb-20 { margin-bottom: 20px; }
+        .mb-30 { margin-bottom: 30px; }
+        .mb-40 { margin-bottom: 40px; }
+        .mb-50 { margin-bottom: 50px; }
+        .mt-10 { margin-top: 10px; }
+        .mt-20 { margin-top: 20px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-40 { margin-top: 40px; }
+        .mt-50 { margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone-alt"></i> +92 300 123 4567</span>
+                    <span><i class="fas fa-envelope"></i> info@medicarepro.pk</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</span>
+                </div>
+                <div class="top-bar-links">
+                    <a href="#"><i class="fas fa-heart"></i> Wishlist</a>
+                    <a href="#"><i class="fas fa-exchange-alt"></i> Compare</a>
+                    <a href="#"><i class="fas fa-user"></i> My Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Brand Medic</h1>
+                        <span>PREMIUM MEDICNES SOLUTIONS</span>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Search medical equipment, supplies...">
+                        <select class="search-category">
+                            <option>All Categories</option>
+                            <option>Mobility Aids</option>
+                            <option>Diagnostic Equipment</option>
+                            <option>Surgical Supplies</option>
+                            <option>Home Care</option>
+                            <option>Rehabilitation</option>
+                        </select>
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <div class="action-icon">
+                        <a href="#">
+                            <i class="far fa-heart"></i>
+                        </a>
+                        <span class="badge">5</span>
+                    </div>
+                    <div class="action-icon">
+                        <a href="#">
+                            <i class="fas fa-shopping-cart"></i>
+                        </a>
+                        <span class="badge">3</span>
+                    </div>
+                    <a href="#" class="quote-btn">
+                        <i class="fas fa-file-medical"></i> Get Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-procedures"></i> Medical Equipment
+                        </a>
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-link">
+                                <i class="fas fa-wheelchair"></i> Mobility Aids
+                            </a>
+                            <a href="#" class="dropdown-link">
+                                <i class="fas fa-stethoscope"></i> Diagnostic Equipment
+                            </a>
+                            <a href="#" class="dropdown-link">
+                                <i class="fas fa-heartbeat"></i> Surgical Supplies
+                            </a>
+                            <a href="#" class="dropdown-link">
+                                <i class="fas fa-bed"></i> Home Care Products
+                            </a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-percentage"></i> Clearance Sale
+                            <span class="hot">HOT</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-star"></i> Best Sellers
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-box"></i> New Arrivals
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-info-circle"></i> About Us
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-phone-alt"></i> Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">FREE DELIVERY NATIONWIDE • CERTIFIED PRODUCTS</span>
+                <h1 class="hero-title">Premium Medicne Equipment & Healthcare Solutions</h1>
+                <p class="hero-subtitle">Trusted by hospitals, clinics, and home care providers across Pakistan. ISO certified products with comprehensive warranty.</p>
+                
+                <div class="mt-40">
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Shop Now
+                    </a>
+                    <a href="#" class="btn btn-secondary ml-20">
+                        <i class="fas fa-video"></i> Virtual Consultation
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">5,000+</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50,000+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Brands</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Shop by Categories</h2>
+                <p class="section-subtitle">Explore our comprehensive range of medical equipment and healthcare products</p>
+            </div>
+
+            <div class="categories-grid">
+                <!-- Category 1 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://brandmedic.pk/wp-content/uploads/elementor/thumbs/brandpk-banner-8-pvtbi12qyb9g7t5drppf4hdps4qtnywadd0t5f5lu0.png" alt="Wheelchairs">
+                        <div class="category-overlay">
+                            <div class="category-icon">
+                                <i class="fas fa-wheelchair"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <h3 class="category-title">Wheelchairs</h3>
+                        <span class="category-count">24 Products</span>
+                        <a href="#" class="btn btn-primary" style="padding: 10px 25px;">Shop Now</a>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Diagnostic">
+                        <div class="category-overlay">
+                            <div class="category-icon">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <h3 class="category-title">Diagnostic Equipment</h3>
+                        <span class="category-count">32 Products</span>
+                        <a href="#" class="btn btn-primary" style="padding: 10px 25px;">Shop Now</a>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1585435557343-3b0920315c6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hospital Beds">
+                        <div class="category-overlay">
+                            <div class="category-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <h3 class="category-title">Hospital Beds</h3>
+                        <span class="category-count">12 Products</span>
+                        <a href="#" class="btn btn-primary" style="padding: 10px 25px;">Shop Now</a>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1584467735871-8db9ac8cf7c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Oxygen">
+                        <div class="category-overlay">
+                            <div class="category-icon">
+                                <i class="fas fa-lungs"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-content">
+                        <h3 class="category-title">Oxygen Equipment</h3>
+                        <span class="category-count">15 Products</span>
+                        <a href="#" class="btn btn-primary" style="padding: 10px 25px;">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Premium medical equipment with certified quality and warranty</p>
+            </div>
+
+            <div class="product-tabs">
+                <button class="tab-btn active">All Products</button>
+                <button class="tab-btn">Mobility Aids</button>
+                <button class="tab-btn">Diagnostic</button>
+                <button class="tab-btn">Home Care</button>
+                <button class="tab-btn">Surgical</button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <span class="product-badge">SALE</span>
+                    <div class="product-image">
+                        <img src="https://brandmedic.pk/wp-content/uploads/2019/10/egypt-vig-daraz-1-brandmedic-2-300x300.jpg.webp" alt="Electric Wheelchair">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Cialis 10mg 100% Orignal Saudi Import</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="rating-count">(42)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 85,000</span>
+                            <span class="original-price">Rs. 95,000</span>
+                            <span class="discount">11% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <span class="product-badge new">SALE</span>
+                    <div class="product-image">
+                        <img src="https://brandmedic.pk/wp-content/uploads/2020/12/tiafil-20mg-price-in-pakistan.png" alt="Blood Pressure Monitor">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Tiafil Tablet 20mg Price in Pakistan | اعتماد اور طاقت کی واپسی کا قدرتی حل</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="rating-count">(86)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 4,500</span>
+                            <span class="original-price">Rs. 5,500</span>
+                            <span class="discount">18% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <span class="product-badge hot">HOT</span>
+                    <div class="product-image">
+                        <img src="https://brandmedic.pk/wp-content/uploads/2021/06/2-suhagra-timing-copy.jpg" alt="Oxygen Concentrator">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Suhagra Force Tablet - Suhagra Force 50 mg </h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="rating-count">(24)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 125,000</span>
+                            <span class="original-price">Rs. 140,000</span>
+                            <span class="discount">11% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://brandmedic.pk/wp-content/uploads/2022/12/cialis20mg-generic-4-tbs-03062423519-600x600.jpg" alt="Hospital Bed">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Generic Cialis 20mg in Pakistan | 4's A +</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="rating-count">(19)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 95,000</span>
+                            <span class="original-price">Rs. 110,000</span>
+                            <span class="discount">14% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-50">
+                <a href="index2.html" class="btn btn-primary">
+                    View All Products <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4>Certified Products</h4>
+                    <p>ISO certified with warranty</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h4>Free Shipping</h4>
+                    <p>On orders above Rs. 5,000</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4>24/7 Support</h4>
+                    <p>Medical experts available</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h4>Easy Returns</h4>
+                    <p>30-day return policy</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Secure Payment</h4>
+                    <p>100% secure checkout</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner -->
+    <section class="banner">
+        <div class="container">
+            <div class="banner-content">
+                <h2 class="banner-title">Hospital & Clinic Equipment Solutions</h2>
+                <p class="banner-text">Special corporate discounts for bulk orders. Get custom quote for your medical facility requirements.</p>
+                <a href="#" class="btn btn-accent">
+                    <i class="fas fa-file-medical"></i> Request Quote
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Best Sellers</h2>
+                <p class="section-subtitle">Most popular medical equipment chosen by healthcare professionals</p>
+            </div>
+
+            <div class="best-sellers-grid">
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <span class="product-badge">BESTSELLER</span>
+                    <div class="product-image">
+                        <img src="https://herbalmedicos.pk/wp-content/uploads/2020/03/black-cobra-3-280x280.jpg" alt="First Aid Kit">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Cobra Tablet Price in Pakistan | 100% Original</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="rating-count">(156)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 1,500</span>
+                            <span class="original-price">Rs. 1,800</span>
+                            <span class="discount">17% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <span class="product-badge new">NEW</span>
+                    <div class="product-image">
+                        <img src="https://herbalmedicos.pk/wp-content/uploads/2020/02/zeagra.jpg" alt="Patient Monitor">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Dapoxetine in Pakistan–da zeagra tablet</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="rating-count">(32)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 1,850,000</span>
+                            <span class="original-price">Rs. 2,200,000</span>
+                            <span class="discount">8% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://herbalmedicos.pk/wp-content/uploads/2020/02/herb-viagra.jpg" alt="Walker">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Herbal Tablets – Herbalmedicos.pk</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="rating-count">(67)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">Rs. 2,500</span>
+                            <span class="original-price">Rs. 3,000</span>
+                            <span class="discount">12% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <span class="product-badge">SALE</span>
+                    <div class="product-image">
+                        <img src="https://herbalmedicos.pk/wp-content/uploads/2020/02/Cialis-5mg-in-pakistan-03353147334-800x800.jpg" alt="Thermometer">
+                        <div class="product-actions">
+                            <a href="#" class="action-btn"><i class="far fa-heart"></i></a>
+                            <a href="#" class="action-btn"><i class="far fa-eye"></i></a>
+                            <a href="#" class="action-btn"><i class="fas fa-exchange-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Cialis 5mg Price in Pakistan</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span class="rating-count">(214)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">₨7,500.00 – ₨14,500.00</span>
+                           
+                            <span class="discount">17% OFF</span>
+                        </div>
+                        <button class="product-btn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
+                <p class="newsletter-text">Get updates on new products, exclusive offers, and medical insights directly to your inbox</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="footer-logo-text">
+                            <h4>MediCare Pro</h4>
+                            <p>Premium Medical Solutions</p>
+                        </div>
+                    </div>
+                    <p class="footer-about">
+                        Pakistan's leading supplier of medical equipment and healthcare solutions. 
+                        Certified products with comprehensive warranty and professional support.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Wheelchairs</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Walkers & Rollators</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Hospital Beds</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Oxygen Equipment</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Diagnostic Tools</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> First Aid Kits</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info-footer">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>DHA Phase 5, Commercial Area, Karachi, Pakistan</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+92 300 123 4567<br>UAN: 111-111-111</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@medicarepro.pk<br>support@medicarepro.pk</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>24/7 Customer Support<br>Mon-Sat: 8AM - 10PM</span>
+                        </li>
+                    </ul>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <span class="cod-badge">Cash on Delivery</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 MediCare Pro. All rights reserved. | Privacy Policy | Terms of Service</p>
+                <p style="margin-top: 10px; font-size: 12px;">This is a premium medical e-commerce demonstration website</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/923218709411" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Simple interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const products = document.querySelectorAll('.product-card');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Filter products (simplified example)
+                    const filter = button.textContent.toLowerCase();
+                    products.forEach(product => {
+                        if (filter === 'all products') {
+                            product.style.display = 'block';
+                        } else {
+                            // This is a simplified filter - in real site you would have data attributes
+                            product.style.display = 'block';
+                        }
+                    });
+                });
+            });
+            
+            // Add to cart animation
+            const addToCartButtons = document.querySelectorAll('.product-btn');
+            const cartBadge = document.querySelector('.badge');
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentCount = parseInt(cartBadge.textContent);
+                    cartBadge.textContent = currentCount + 1;
+                    
+                    // Animation
+                    cartBadge.style.transform = 'scale(1.5)';
+                    setTimeout(() => {
+                        cartBadge.style.transform = 'scale(1)';
+                    }, 300);
+                    
+                    // Product added feedback
+                    this.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    this.style.background = 'linear-gradient(135deg, var(--success), #5CD895)';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
+                        this.style.background = 'linear-gradient(135deg, var(--primary), var(--primary-light))';
+                    }, 1500);
+                });
+            });
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const input = this.querySelector('.newsletter-input');
+                    const button = this.querySelector('.newsletter-btn');
+                    
+                    if (input.value.trim()) {
+                        // Show success message
+                        button.textContent = 'Subscribed!';
+                        button.style.background = 'linear-gradient(135deg, var(--success), #5CD895)';
+                        input.value = '';
+                        
+                        setTimeout(() => {
+                            button.textContent = 'Subscribe';
+                            button.style.background = 'var(--accent)';
+                        }, 2000);
+                    }
+                });
+            }
+            
+            // Product hover effect enhancement
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Header scroll effect
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.main-header');
+                const currentScroll = window.pageYOffset;
+                
+                if (currentScroll > 100) {
+                    header.style.transform = currentScroll > lastScroll ? 'translateY(-100%)' : 'translateY(0)';
+                    header.style.transition = 'transform 0.3s ease';
+                }
+                
+                lastScroll = currentScroll;
+            });
+        });
+    </script>
+</body>
+</html>
